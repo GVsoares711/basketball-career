@@ -1,457 +1,272 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Goncalo's Game Logs</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2021–22 Game Log | Goncalo Soares</title>
 
 <style>
-*{box-sizing:border-box}
+    body {
+        font-family: Arial, sans-serif;
+        font-size: 13px;
+        margin: 0;
+        background: #fff;
+        color: #222;
+    }
 
-body{
-  margin:0;
-  color:#222;
-  background:#fff;
-  font:13px Arial,Helvetica,sans-serif;
-}
+    header {
+        background: #263f5b;
+        color: white;
+        padding: 22px 30px;
+    }
 
-a{color:#174f82;text-decoration:none}
-a:hover{text-decoration:underline}
+    header h1 {
+        margin: 0;
+        font-size: 25px;
+    }
 
-header{
-  background:#263f5b;
-  color:white;
-  padding:18px max(16px,calc((100% - 1150px)/2));
-}
+    header p {
+        margin: 6px 0 0;
+        font-size: 13px;
+    }
 
-header h1{font-size:27px;margin:0 0 7px}
-header p{margin:0;color:#dce6f0}
+    nav {
+        background: #eee;
+        padding: 10px 30px;
+        border-bottom: 1px solid #ccc;
+    }
 
-nav{
-  background:#e9eef3;
-  border-bottom:1px solid #bbc6d1;
-  padding:11px max(16px,calc((100% - 1150px)/2));
-  display:flex;
-  gap:17px;
-  flex-wrap:wrap;
-}
+    nav a {
+        color: #263f5b;
+        text-decoration: none;
+        margin-right: 20px;
+        font-weight: bold;
+    }
 
-nav a{font-weight:bold}
+    nav a:hover {
+        text-decoration: underline;
+    }
 
-main{
-  max-width:1150px;
-  margin:20px auto;
-  padding:0 16px;
-}
+    main {
+        max-width: 1150px;
+        margin: 25px auto;
+        padding: 0 15px;
+    }
 
-h2{font-size:21px;margin:0 0 12px}
+    h2 {
+        color: #263f5b;
+        font-size: 19px;
+        margin-bottom: 15px;
+    }
 
-h3{
-  font-size:17px;
-  margin:27px 0 10px;
-  padding-bottom:6px;
-  border-bottom:2px solid #263f5b;
-}
+    .season-info {
+        margin-bottom: 18px;
+        color: #555;
+    }
 
-p{line-height:1.5}
+    .table-container {
+        width: 100%;
+        overflow-x: auto;
+    }
 
-.filters{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  flex-wrap:wrap;
-  margin:15px 0;
-  padding:12px;
-  background:#f6f8fa;
-  border:1px solid #c9d1da;
-}
+    table {
+        border-collapse: collapse;
+        width: 100%;
+        white-space: nowrap;
+        font-size: 12px;
+    }
 
-.filters label{font-weight:bold}
+    th {
+        background: #263f5b;
+        color: white;
+        padding: 9px 7px;
+        text-align: center;
+        cursor: pointer;
+    }
 
-select{
-  padding:7px 10px;
-  border:1px solid #aebac6;
-  background:white;
-  font:13px Arial;
-}
+    td {
+        padding: 8px 7px;
+        text-align: center;
+        border-bottom: 1px solid #ddd;
+    }
 
-.summary{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:9px;
-  margin:16px 0;
-}
+    tbody tr:nth-child(even) {
+        background: #f3f5f7;
+    }
 
-.stat{
-  border:1px solid #c9d1da;
-  background:#f6f8fa;
-  padding:11px;
-}
+    tbody tr:hover {
+        background: #e5ebf1;
+    }
 
-.stat strong{
-  display:block;
-  font-size:21px;
-  color:#263f5b;
-  margin-bottom:4px;
-}
+    td:nth-child(4) {
+        font-weight: bold;
+    }
 
-.stat span{color:#555}
+    .empty-message {
+        text-align: center;
+        padding: 25px;
+        color: #777;
+    }
 
-.table-wrap{
-  overflow-x:auto;
-  margin:8px 0 13px;
-}
-
-table{
-  border-collapse:collapse;
-  width:100%;
-  font-size:12px;
-  white-space:nowrap;
-}
-
-th{
-  background:#e8edf2;
-  border-top:1px solid #aebac6;
-  border-bottom:1px solid #aebac6;
-  padding:0;
-  text-align:right;
-}
-
-th + th{border-left:1px solid #edf0f3}
-
-th button{
-  font:inherit;
-  font-weight:bold;
-  color:#222;
-  background:transparent;
-  border:0;
-  padding:7px;
-  width:100%;
-  cursor:pointer;
-  white-space:nowrap;
-}
-
-th button:hover{background:#d5e0eb}
-
-th:first-child{text-align:left}
-
-td{
-  border-bottom:1px solid #d8dfe6;
-  padding:7px;
-  text-align:right;
-}
-
-td + td{border-left:1px solid #edf0f3}
-
-td:first-child{text-align:left}
-
-tbody tr:nth-child(even){background:#f4f6f8}
-tbody tr:hover{background:#edf3f8}
-
-.result-win{color:#23733c;font-weight:bold}
-.result-loss{color:#b52b2b;font-weight:bold}
-
-.note{color:#666;font-size:12px}
-
-footer{
-  background:#263f5b;
-  color:white;
-  text-align:center;
-  padding:20px;
-  margin-top:35px;
-  line-height:1.7;
-}
-
-@media(max-width:650px){
-  .summary{grid-template-columns:repeat(2,minmax(0,1fr))}
-  header h1{font-size:22px}
-  nav{gap:12px}
-}
+    footer {
+        text-align: center;
+        color: #777;
+        font-size: 11px;
+        padding: 25px;
+    }
 </style>
 </head>
 
 <body>
 
 <header>
-  <h1>Goncalo's Game Logs</h1>
-  <p>Individual game statistics and results</p>
+    <h1>Goncalo Soares</h1>
+    <p>2021–22 Game Log</p>
 </header>
 
 <nav>
-  <a href="index.html">Player Profile</a>
-  <a href="index.html#statistics">Season Statistics</a>
-  <a href="index.html#teams">Teams</a>
-  <a href="index.html#awards">Awards</a>
-  <a href="gmlog.html">Game Logs</a>
-  <a href="index.html#records">Career Records</a>
+    <a href="index.html">Player Profile</a>
+    <a href="gmlog.html">Game Log</a>
 </nav>
 
 <main>
+    <h2>2021–22 Game Log</h2>
 
-  <h2>Game Logs</h2>
-  <p class="note">Individual performances for every regular season game.</p>
+    <p class="season-info">
+        Individual game statistics for the 2021–22 season.
+    </p>
 
-  <div class="filters">
-    <label for="season-filter">Season:</label>
-    <select id="season-filter">
-      <option value="all">All Seasons</option>
-      <option value="2021-22">2021-22</option>
-      <option value="2022-23">2022-23</option>
-      <option value="2023-24">2023-24</option>
-      <option value="2024-25">2024-25</option>
-      <option value="2025-26">2025-26</option>
-      <option value="2026-27">2026-27</option>
-    </select>
-  </div>
+    <div class="table-container">
+        <table id="game-log">
+            <thead>
+                <tr>
+                    <th>Rk</th>
+                    <th>Gtm</th>
+                    <th>Date</th>
+                    <th>Result</th>
+                    <th>MP</th>
+                    <th>FG</th>
+                    <th>FGA</th>
+                    <th>FG%</th>
+                    <th>2P</th>
+                    <th>2PA</th>
+                    <th>2P%</th>
+                    <th>3P</th>
+                    <th>3PA</th>
+                    <th>3P%</th>
+                    <th>FT</th>
+                    <th>FTA</th>
+                    <th>FT%</th>
+                    <th>eFG%</th>
+                    <th>TRB</th>
+                    <th>AST</th>
+                    <th>STL</th>
+                    <th>BLK</th>
+                    <th>TOV</th>
+                    <th>PF</th>
+                    <th>PTS</th>
+                </tr>
+            </thead>
 
-  <div class="summary">
-    <div class="stat">
-      <strong id="games-count">0</strong>
-      <span>Games Played</span>
+            <tbody id="game-data"></tbody>
+        </table>
     </div>
-    <div class="stat">
-      <strong id="wins-count">0</strong>
-      <span>Wins</span>
-    </div>
-    <div class="stat">
-      <strong id="losses-count">0</strong>
-      <span>Losses</span>
-    </div>
-  </div>
-
-  <h3 id="table-title">All Game Logs</h3>
-
-  <div class="table-wrap">
-    <table id="game-logs">
-
-      <thead>
-        <tr>
-          <th><button>Rk</button></th>
-          <th><button>Gtm</button></th>
-          <th><button>Date</button></th>
-          <th><button>Result</button></th>
-          <th><button>MP</button></th>
-          <th><button>FG</button></th>
-          <th><button>FGA</button></th>
-          <th><button>FG%</button></th>
-          <th><button>2P</button></th>
-          <th><button>2PA</button></th>
-          <th><button>2P%</button></th>
-          <th><button>3P</button></th>
-          <th><button>3PA</button></th>
-          <th><button>3P%</button></th>
-          <th><button>FT</button></th>
-          <th><button>FTA</button></th>
-          <th><button>FT%</button></th>
-          <th><button>eFG%</button></th>
-          <th><button>TRB</button></th>
-          <th><button>AST</button></th>
-          <th><button>STL</button></th>
-          <th><button>BLK</button></th>
-          <th><button>TOV</button></th>
-          <th><button>PF</button></th>
-          <th><button>PTS</button></th>
-        </tr>
-      </thead>
-
-      <tbody id="logs-body"></tbody>
-
-    </table>
-  </div>
-
-  <p class="note">
-    Rk = Player's game number in the season;
-    Gtm = Team's game number in the season;
-    MP = Minutes Played;
-    FG = Field Goals Made;
-    FGA = Field Goals Attempted;
-    TRB = Total Rebounds.
-  </p>
-
 </main>
 
 <footer>
-  <strong>Goncalo's Career</strong><br>
-  Personal basketball statistics archive
+    Goncalo Soares | 2021–22 Season
 </footer>
 
 <script>
-
-// ADD YOUR GAME LOGS HERE
-// Each game is one object.
-
 const games = [
-
-  /*
-  EXAMPLE FORMAT:
-
-  {
-    season: "2026-27",
-    rk: 1,
-    gtm: 1,
-    date: "10/15/2026",
-    result: "W 72-61",
-
-    mp: 35,
-    fg: 6,
-    fga: 12,
-    fgPct: 50.0,
-    twoP: 4,
-    twoPA: 7,
-    twoPPct: 57.1,
-    threeP: 2,
-    threePA: 5,
-    threePPct: 40.0,
-    ft: 3,
-    fta: 4,
-    ftPct: 75.0,
-    efgPct: 58.3,
-    trb: 7,
-    ast: 5,
-    stl: 2,
-    blk: 1,
-    tov: 2,
-    pf: 3,
-    pts: 17
-  },
-
-  */
-
+    // Add your 2021–22 games here.
+    // Example:
+    /*
+    {
+        rk: 1,
+        gtm: 1,
+        date: "10/15/2021",
+        result: "W 65-52",
+        mp: 28,
+        fg: 6,
+        fga: 12,
+        fgPct: 50.0,
+        twoP: 4,
+        twoPA: 7,
+        twoPPct: 57.1,
+        threeP: 2,
+        threePA: 5,
+        threePPct: 40.0,
+        ft: 2,
+        fta: 2,
+        ftPct: 100.0,
+        efgPct: 58.3,
+        trb: 5,
+        ast: 3,
+        stl: 2,
+        blk: 0,
+        tov: 1,
+        pf: 2,
+        pts: 16
+    }
+    */
 ];
 
 const columns = [
-  "rk", "gtm", "date", "result",
-  "mp", "fg", "fga", "fgPct",
-  "twoP", "twoPA", "twoPPct",
-  "threeP", "threePA", "threePPct",
-  "ft", "fta", "ftPct", "efgPct",
-  "trb", "ast", "stl", "blk",
-  "tov", "pf", "pts"
+    "rk", "gtm", "date", "result", "mp",
+    "fg", "fga", "fgPct",
+    "twoP", "twoPA", "twoPPct",
+    "threeP", "threePA", "threePPct",
+    "ft", "fta", "ftPct", "efgPct",
+    "trb", "ast", "stl", "blk", "tov", "pf", "pts"
 ];
 
 const percentageColumns = [
-  "fgPct", "twoPPct", "threePPct",
-  "ftPct", "efgPct"
+    "fgPct", "twoPPct", "threePPct",
+    "ftPct", "efgPct"
 ];
 
-const filter = document.getElementById("season-filter");
-const tbody = document.getElementById("logs-body");
-const table = document.getElementById("game-logs");
+function formatValue(key, value) {
+    if (value === null || value === undefined) return "";
 
-let sortColumn = null;
-let sortDirection = "asc";
-
-function formatValue(game, column) {
-
-  const value = game[column];
-
-  if (value === undefined || value === null) return "—";
-
-  if (percentageColumns.includes(column)) {
-    return value.toFixed(1) + "%";
-  }
-
-  return value;
-}
-
-function renderTable() {
-
-  const selectedSeason = filter.value;
-
-  let filteredGames = games.filter(game =>
-    selectedSeason === "all" || game.season === selectedSeason
-  );
-
-  if (sortColumn !== null) {
-    filteredGames.sort((a, b) => {
-
-      let valueA = a[sortColumn];
-      let valueB = b[sortColumn];
-
-      if (typeof valueA === "number" && typeof valueB === "number") {
-        return sortDirection === "asc"
-          ? valueA - valueB
-          : valueB - valueA;
-      }
-
-      return sortDirection === "asc"
-        ? String(valueA).localeCompare(String(valueB))
-        : String(valueB).localeCompare(String(valueA));
-    });
-  }
-
-  tbody.innerHTML = "";
-
-  filteredGames.forEach(game => {
-
-    const row = document.createElement("tr");
-
-    columns.forEach(column => {
-
-      const cell = document.createElement("td");
-      cell.textContent = formatValue(game, column);
-
-      if (column === "result") {
-        if (game.result.startsWith("W")) {
-          cell.className = "result-win";
-        } else if (game.result.startsWith("L")) {
-          cell.className = "result-loss";
-        }
-      }
-
-      row.appendChild(cell);
-
-    });
-
-    tbody.appendChild(row);
-
-  });
-
-  const wins = filteredGames.filter(g => g.result.startsWith("W")).length;
-  const losses = filteredGames.filter(g => g.result.startsWith("L")).length;
-
-  document.getElementById("games-count").textContent = filteredGames.length;
-  document.getElementById("wins-count").textContent = wins;
-  document.getElementById("losses-count").textContent = losses;
-
-  document.getElementById("table-title").textContent =
-    selectedSeason === "all"
-      ? "All Game Logs"
-      : selectedSeason + " Game Logs";
-}
-
-// Season filter
-
-filter.addEventListener("change", renderTable);
-
-// Column sorting
-
-table.querySelectorAll("thead th button").forEach((button, index) => {
-
-  button.addEventListener("click", () => {
-
-    if (sortColumn === columns[index]) {
-      sortDirection = sortDirection === "asc" ? "desc" : "asc";
-    } else {
-      sortColumn = columns[index];
-      sortDirection = "asc";
+    if (percentageColumns.includes(key)) {
+        return Number(value).toFixed(1);
     }
 
-    table.querySelectorAll("thead th button").forEach(b => {
-      b.textContent = b.textContent.replace(/ [▲▼]$/, "");
+    return value;
+}
+
+function displayGames() {
+    const tbody = document.getElementById("game-data");
+    tbody.innerHTML = "";
+
+    if (games.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="25" class="empty-message">
+                    No game statistics added yet.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    games.forEach(game => {
+        const row = document.createElement("tr");
+
+        columns.forEach(key => {
+            const cell = document.createElement("td");
+            cell.textContent = formatValue(key, game[key]);
+            row.appendChild(cell);
+        });
+
+        tbody.appendChild(row);
     });
+}
 
-    button.textContent += sortDirection === "asc" ? " ▲" : " ▼";
-
-    renderTable();
-
-  });
-
-});
-
-renderTable();
-
+displayGames();
 </script>
 
 </body>
