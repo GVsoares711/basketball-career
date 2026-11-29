@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,114 +7,101 @@
 <title>2021–22 Game Log | Goncalo Soares</title>
 
 <style>
-    body {
-        font-family: Arial, sans-serif;
-        font-size: 13px;
-        margin: 0;
-        background: #fff;
-        color: #222;
-    }
+body {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    margin: 0;
+    background: white;
+    color: #222;
+}
 
-    header {
-        background: #263f5b;
-        color: white;
-        padding: 22px 30px;
-    }
+header {
+    background: #263f5b;
+    color: white;
+    padding: 22px 30px;
+}
 
-    header h1 {
-        margin: 0;
-        font-size: 25px;
-    }
+header h1 {
+    margin: 0;
+    font-size: 25px;
+}
 
-    header p {
-        margin: 6px 0 0;
-        font-size: 13px;
-    }
+header p {
+    margin: 6px 0 0;
+}
 
-    nav {
-        background: #eee;
-        padding: 10px 30px;
-        border-bottom: 1px solid #ccc;
-    }
+nav {
+    background: #eee;
+    padding: 10px 30px;
+    border-bottom: 1px solid #ccc;
+}
 
-    nav a {
-        color: #263f5b;
-        text-decoration: none;
-        margin-right: 20px;
-        font-weight: bold;
-    }
+nav a {
+    color: #263f5b;
+    text-decoration: none;
+    margin-right: 20px;
+    font-weight: bold;
+}
 
-    nav a:hover {
-        text-decoration: underline;
-    }
+nav a:hover {
+    text-decoration: underline;
+}
 
-    main {
-        max-width: 1150px;
-        margin: 25px auto;
-        padding: 0 15px;
-    }
+main {
+    max-width: 1150px;
+    margin: 25px auto;
+    padding: 0 15px;
+}
 
-    h2 {
-        color: #263f5b;
-        font-size: 19px;
-        margin-bottom: 15px;
-    }
+h2 {
+    color: #263f5b;
+    font-size: 19px;
+}
 
-    .season-info {
-        margin-bottom: 18px;
-        color: #555;
-    }
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
 
-    .table-container {
-        width: 100%;
-        overflow-x: auto;
-    }
+table {
+    border-collapse: collapse;
+    width: 100%;
+    white-space: nowrap;
+    font-size: 12px;
+}
 
-    table {
-        border-collapse: collapse;
-        width: 100%;
-        white-space: nowrap;
-        font-size: 12px;
-    }
+th {
+    background: #263f5b;
+    color: white;
+    padding: 9px 7px;
+    text-align: center;
+}
 
-    th {
-        background: #263f5b;
-        color: white;
-        padding: 9px 7px;
-        text-align: center;
-        cursor: pointer;
-    }
+td {
+    padding: 8px 7px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
 
-    td {
-        padding: 8px 7px;
-        text-align: center;
-        border-bottom: 1px solid #ddd;
-    }
+tbody tr:nth-child(even) {
+    background: #f3f5f7;
+}
 
-    tbody tr:nth-child(even) {
-        background: #f3f5f7;
-    }
+tbody tr:hover {
+    background: #e5ebf1;
+}
 
-    tbody tr:hover {
-        background: #e5ebf1;
-    }
+.missed-game {
+    color: #777;
+    font-style: italic;
+}
 
-    td:nth-child(4) {
-        font-weight: bold;
-    }
-
-    .empty-message {
-        text-align: center;
-        padding: 25px;
-        color: #777;
-    }
-
-    footer {
-        text-align: center;
-        color: #777;
-        font-size: 11px;
-        padding: 25px;
-    }
+footer {
+    text-align: center;
+    color: #777;
+    font-size: 11px;
+    padding: 25px;
+}
 </style>
 </head>
 
@@ -134,12 +120,8 @@
 <main>
     <h2>2021–22 Game Log</h2>
 
-    <p class="season-info">
-        Individual game statistics for the 2021–22 season.
-    </p>
-
     <div class="table-container">
-        <table id="game-log">
+        <table>
             <thead>
                 <tr>
                     <th>Rk</th>
@@ -160,7 +142,7 @@
                     <th>FTA</th>
                     <th>FT%</th>
                     <th>eFG%</th>
-                    <th>TRB</th>
+                    <th>RBS</th>
                     <th>AST</th>
                     <th>STL</th>
                     <th>BLK</th>
@@ -180,38 +162,49 @@
 </footer>
 
 <script>
+
+// Percentages are stored as numbers (e.g. 33.3 means 33.3%).
+
 const games = [
-    // Add your 2021–22 games here.
-    // Example:
-    /*
-    {
-        rk: 1,
-        gtm: 1,
-        date: "10/15/2021",
-        result: "W 65-52",
-        mp: 28,
-        fg: 6,
-        fga: 12,
-        fgPct: 50.0,
-        twoP: 4,
-        twoPA: 7,
-        twoPPct: 57.1,
-        threeP: 2,
-        threePA: 5,
-        threePPct: 40.0,
-        ft: 2,
-        fta: 2,
-        ftPct: 100.0,
-        efgPct: 58.3,
-        trb: 5,
-        ast: 3,
-        stl: 2,
-        blk: 0,
-        tov: 1,
-        pf: 2,
-        pts: 16
-    }
-    */
+    // Team games 1–11
+    {rk:1, gtm:1, fg:2, fga:6, fgPct:33.3, twoP:2, twoPA:6, twoPPct:33.3, threeP:0, threePA:0, threePPct:0, ft:2, fta:4, ftPct:50, efgPct:33.3, rbs:9, ast:1, stl:1, blk:1, tov:2, pf:3, pts:6},
+    {rk:2, gtm:2, fg:5, fga:8, fgPct:62.5, twoP:5, twoPA:8, twoPPct:62.5, threeP:0, threePA:0, threePPct:0, ft:0, fta:0, ftPct:0, efgPct:62.5, rbs:8, ast:2, stl:0, blk:1, tov:3, pf:2, pts:10},
+    {rk:3, gtm:3, fg:4, fga:10, fgPct:40, twoP:4, twoPA:10, twoPPct:40, threeP:0, threePA:0, threePPct:0, ft:0, fta:2, ftPct:0, efgPct:40, rbs:6, ast:2, stl:1, blk:2, tov:2, pf:4, pts:8},
+    {rk:4, gtm:4, fg:3, fga:7, fgPct:42.9, twoP:3, twoPA:7, twoPPct:42.9, threeP:0, threePA:0, threePPct:0, ft:1, fta:2, ftPct:50, efgPct:42.9, rbs:8, ast:1, stl:0, blk:0, tov:1, pf:2, pts:7},
+    {rk:5, gtm:5, fg:4, fga:8, fgPct:50, twoP:4, twoPA:7, twoPPct:57.1, threeP:0, threePA:1, threePPct:0, ft:2, fta:4, ftPct:50, efgPct:50, rbs:6, ast:3, stl:0, blk:1, tov:2, pf:2, pts:10},
+    {rk:6, gtm:6, fg:5, fga:9, fgPct:55.6, twoP:5, twoPA:9, twoPPct:55.6, threeP:0, threePA:0, threePPct:0, ft:1, fta:4, ftPct:25, efgPct:55.6, rbs:7, ast:2, stl:2, blk:1, tov:0, pf:3, pts:11},
+    {rk:7, gtm:7, fg:5, fga:10, fgPct:50, twoP:5, twoPA:10, twoPPct:50, threeP:0, threePA:0, threePPct:0, ft:2, fta:2, ftPct:100, efgPct:50, rbs:10, ast:2, stl:0, blk:1, tov:2, pf:2, pts:12},
+    {rk:8, gtm:8, fg:5, fga:12, fgPct:41.7, twoP:5, twoPA:12, twoPPct:41.7, threeP:0, threePA:0, threePPct:0, ft:3, fta:4, ftPct:75, efgPct:41.7, rbs:8, ast:3, stl:1, blk:1, tov:2, pf:4, pts:13},
+    {rk:9, gtm:9, fg:4, fga:8, fgPct:50, twoP:4, twoPA:8, twoPPct:50, threeP:0, threePA:0, threePPct:0, ft:2, fta:4, ftPct:50, efgPct:50, rbs:7, ast:3, stl:1, blk:2, tov:4, pf:1, pts:10},
+    {rk:10, gtm:10, fg:6, fga:11, fgPct:54.5, twoP:5, twoPA:10, twoPPct:50, threeP:1, threePA:1, threePPct:100, ft:0, fta:0, ftPct:0, efgPct:59.1, rbs:6, ast:2, stl:0, blk:1, tov:0, pf:3, pts:13},
+    {rk:11, gtm:11, fg:5, fga:9, fgPct:55.6, twoP:5, twoPA:8, twoPPct:62.5, threeP:0, threePA:1, threePPct:0, ft:1, fta:2, ftPct:50, efgPct:55.6, rbs:12, ast:1, stl:1, blk:1, tov:2, pf:2, pts:11},
+
+    // Team games 12–13: missed games
+    {rk:null, gtm:12, result:"Missed game"},
+    {rk:null, gtm:13, result:"Missed game"},
+
+    // Team games 14–17
+    {rk:12, gtm:14, fg:6, fga:13, fgPct:46.2, twoP:6, twoPA:13, twoPPct:46.2, threeP:0, threePA:0, threePPct:0, ft:2, fta:2, ftPct:100, efgPct:46.2, rbs:11, ast:1, stl:1, blk:2, tov:3, pf:1, pts:14},
+    {rk:13, gtm:15, fg:3, fga:8, fgPct:37.5, twoP:3, twoPA:8, twoPPct:37.5, threeP:0, threePA:0, threePPct:0, ft:0, fta:0, ftPct:0, efgPct:37.5, rbs:8, ast:1, stl:0, blk:1, tov:1, pf:1, pts:6},
+    {rk:14, gtm:16, fg:2, fga:7, fgPct:28.6, twoP:2, twoPA:7, twoPPct:28.6, threeP:0, threePA:0, threePPct:0, ft:3, fta:4, ftPct:75, efgPct:28.6, rbs:6, ast:2, stl:0, blk:0, tov:2, pf:2, pts:7},
+    {rk:15, gtm:17, fg:4, fga:6, fgPct:66.7, twoP:4, twoPA:5, twoPPct:80, threeP:0, threePA:1, threePPct:0, ft:3, fta:4, ftPct:75, efgPct:66.7, rbs:7, ast:4, stl:1, blk:1, tov:2, pf:4, pts:11},
+
+    // Team game 18: missed game
+    {rk:null, gtm:18, result:"Missed game"},
+
+    // Team games 19–20
+    {rk:16, gtm:19, fg:4, fga:8, fgPct:50, twoP:4, twoPA:8, twoPPct:50, threeP:0, threePA:0, threePPct:0, ft:2, fta:2, ftPct:100, efgPct:50, rbs:6, ast:3, stl:0, blk:2, tov:1, pf:5, pts:10},
+    {rk:17, gtm:20, fg:4, fga:12, fgPct:33.3, twoP:3, twoPA:10, twoPPct:30, threeP:1, threePA:2, threePPct:50, ft:1, fta:2, ftPct:50, efgPct:37.5, rbs:6, ast:3, stl:0, blk:1, tov:2, pf:3, pts:10},
+
+    // Team game 21: missed game
+    {rk:null, gtm:21, result:"Missed game"},
+
+    // Team games 22–26
+    {rk:18, gtm:22, fg:4, fga:12, fgPct:33.3, twoP:4, twoPA:12, twoPPct:33.3, threeP:0, threePA:0, threePPct:0, ft:2, fta:4, ftPct:50, efgPct:33.3, rbs:5, ast:2, stl:1, blk:0, tov:2, pf:3, pts:10},
+    {rk:19, gtm:23, fg:6, fga:12, fgPct:50, twoP:5, twoPA:11, twoPPct:45.5, threeP:1, threePA:1, threePPct:100, ft:2, fta:4, ftPct:50, efgPct:54.2, rbs:7, ast:4, stl:0, blk:1, tov:4, pf:2, pts:15},
+    {rk:20, gtm:24, fg:5, fga:12, fgPct:41.7, twoP:5, twoPA:10, twoPPct:50, threeP:0, threePA:2, threePPct:0, ft:4, fta:6, ftPct:66.7, efgPct:41.7, rbs:8, ast:5, stl:1, blk:1, tov:3, pf:3, pts:14},
+    {rk:21, gtm:25, fg:5, fga:13, fgPct:38.5, twoP:5, twoPA:12, twoPPct:41.7, threeP:0, threePA:1, threePPct:0, ft:2, fta:4, ftPct:50, efgPct:38.5, rbs:7, ast:3, stl:2, blk:2, tov:3, pf:3, pts:12},
+    {rk:22, gtm:26, fg:8, fga:14, fgPct:57.1, twoP:8, twoPA:14, twoPPct:57.1, threeP:0, threePA:0, threePPct:0, ft:0, fta:2, ftPct:0, efgPct:57.1, rbs:8, ast:2, stl:1, blk:1, tov:2, pf:2, pts:16}
 ];
 
 const columns = [
@@ -220,19 +213,18 @@ const columns = [
     "twoP", "twoPA", "twoPPct",
     "threeP", "threePA", "threePPct",
     "ft", "fta", "ftPct", "efgPct",
-    "trb", "ast", "stl", "blk", "tov", "pf", "pts"
+    "rbs", "ast", "stl", "blk", "tov", "pf", "pts"
 ];
 
 const percentageColumns = [
-    "fgPct", "twoPPct", "threePPct",
-    "ftPct", "efgPct"
+    "fgPct", "twoPPct", "threePPct", "ftPct", "efgPct"
 ];
 
 function formatValue(key, value) {
     if (value === null || value === undefined) return "";
 
     if (percentageColumns.includes(key)) {
-        return Number(value).toFixed(1);
+        return Number(value).toFixed(1) + "%";
     }
 
     return value;
@@ -240,21 +232,13 @@ function formatValue(key, value) {
 
 function displayGames() {
     const tbody = document.getElementById("game-data");
-    tbody.innerHTML = "";
-
-    if (games.length === 0) {
-        tbody.innerHTML = `
-            <tr>
-                <td colspan="25" class="empty-message">
-                    No game statistics added yet.
-                </td>
-            </tr>
-        `;
-        return;
-    }
 
     games.forEach(game => {
         const row = document.createElement("tr");
+
+        if (game.result === "Missed game") {
+            row.classList.add("missed-game");
+        }
 
         columns.forEach(key => {
             const cell = document.createElement("td");
@@ -267,8 +251,8 @@ function displayGames() {
 }
 
 displayGames();
+
 </script>
 
 </body>
 </html>
-
