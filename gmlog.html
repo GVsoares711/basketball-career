@@ -77,6 +77,23 @@ th {
     text-align: center;
 }
 
+th[data-sort] {
+    cursor: pointer;
+    user-select: none;
+}
+
+th[data-sort]:hover {
+    background: #3d5d7d;
+}
+
+th.sorted-desc::after {
+    content: " ▼";
+}
+
+th.sorted-asc::after {
+    content: " ▲";
+}
+
 td {
     padding: 8px 7px;
     text-align: center;
@@ -129,26 +146,26 @@ footer {
                     <th>Date</th>
                     <th>Result</th>
                     <th>MP</th>
-                    <th>FGM</th>
-                    <th>FGA</th>
-                    <th>FG%</th>
-                    <th>2PM</th>
-                    <th>2PA</th>
-                    <th>2P%</th>
-                    <th>3PM</th>
-                    <th>3PA</th>
-                    <th>3P%</th>
-                    <th>FTM</th>
-                    <th>FTA</th>
-                    <th>FT%</th>
-                    <th>EFG%</th>
-                    <th>RBS</th>
-                    <th>AST</th>
-                    <th>STL</th>
-                    <th>BLK</th>
-                    <th>TOV</th>
-                    <th>PF</th>
-                    <th>PTS</th>
+                    <th data-sort="fg">FGM</th>
+                    <th data-sort="fga">FGA</th>
+                    <th data-sort="fgPct">FG%</th>
+                    <th data-sort="twoP">2PM</th>
+                    <th data-sort="twoPA">2PA</th>
+                    <th data-sort="twoPPct">2P%</th>
+                    <th data-sort="threeP">3PM</th>
+                    <th data-sort="threePA">3PA</th>
+                    <th data-sort="threePPct">3P%</th>
+                    <th data-sort="ft">FTM</th>
+                    <th data-sort="fta">FTA</th>
+                    <th data-sort="ftPct">FT%</th>
+                    <th data-sort="efgPct">EFG%</th>
+                    <th data-sort="rbs">RBS</th>
+                    <th data-sort="ast">AST</th>
+                    <th data-sort="stl">STL</th>
+                    <th data-sort="blk">BLK</th>
+                    <th data-sort="tov">TOV</th>
+                    <th data-sort="pf">PF</th>
+                    <th data-sort="pts">PTS</th>
                 </tr>
             </thead>
 
@@ -277,6 +294,13 @@ const percentageColumns = [
     "fgPct", "twoPPct", "threePPct", "ftPct", "efgPct"
 ];
 
+// Preserve the original chronological order.
+const originalGames = [...games];
+
+// Currently selected sort column and direction.
+let activeSortKey = null;
+let sortState = 0;
+
 function formatValue(key, value) {
     if (value === null || value === undefined) return "";
 
@@ -287,10 +311,11 @@ function formatValue(key, value) {
     return value;
 }
 
-function displayGames() {
+function displayGames(gameList) {
     const tbody = document.getElementById("game-data");
+    tbody.innerHTML = "";
 
-    games.forEach(game => {
+    gameList.forEach(game => {
         const row = document.createElement("tr");
 
         if (game.result === "Missed game") {
@@ -312,7 +337,79 @@ function displayGames() {
     });
 }
 
-displayGames();
+// Sorting functionality.
+document.querySelectorAll("th[data-sort]").forEach(header => {
+
+    header.addEventListener("click", () => {
+
+        const key = header.dataset.sort;
+
+        if (activeSortKey === key) {
+            sortState = (sortState + 1) % 3;
+        } else {
+            activeSortKey = key;
+            sortState = 1;
+        }
+
+        // Remove previous sorting arrows.
+        document.querySelectorAll("th[data-sort]").forEach(th => {
+            th.classList.remove("sorted-desc", "sorted-asc");
+        });
+
+        let sortedGames;
+
+        if (sortState === 0) {
+
+            // Third click: restore original order.
+            sortedGames = [...originalGames];
+            activeSortKey = null;
+
+        } else if (sortState === 1) {
+
+            // First click: highest to lowest.
+            header.classList.add("sorted-desc");
+
+            sortedGames = originalGames
+                .map((game, index) => ({game, index}))
+                .sort((a, b) => {
+                    const aValue = a.game[key];
+                    const bValue = b.game[key];
+
+                    if (aValue == null) return 1;
+                    if (bValue == null) return -1;
+
+                    return Number(bValue) - Number(aValue)
+                        || a.index - b.index;
+                })
+                .map(item => item.game);
+
+        } else {
+
+            // Second click: lowest to highest.
+            header.classList.add("sorted-asc");
+
+            sortedGames = originalGames
+                .map((game, index) => ({game, index}))
+                .sort((a, b) => {
+                    const aValue = a.game[key];
+                    const bValue = b.game[key];
+
+                    if (aValue == null) return 1;
+                    if (bValue == null) return -1;
+
+                    return Number(aValue) - Number(bValue)
+                        || a.index - b.index;
+                })
+                .map(item => item.game);
+        }
+
+        displayGames(sortedGames);
+    });
+
+});
+
+// Initial chronological display.
+displayGames(originalGames);
 
 </script>
 
